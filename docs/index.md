@@ -153,16 +153,16 @@ logos
 :hidden:
 :caption: Tool Documentation
 
-MQT Core <https://mqt.readthedocs.io/projects/core/v4.0.0/>
-MQT DDSIM <https://mqt.readthedocs.io/projects/ddsim/v2.6.0/>
-MQT QMAP <https://mqt.readthedocs.io/projects/qmap/v3.10.0/>
-MQT QCEC <https://mqt.readthedocs.io/projects/qcec/v3.10.0/>
-MQT QECC <https://mqt.readthedocs.io/projects/qecc/latest/>
-MQT Bench <https://mqt.readthedocs.io/projects/bench/v2.3.0/>
+MQT Core <https://mqt.readthedocs.io/projects/core/stable/>
+MQT DDSIM <https://mqt.readthedocs.io/projects/ddsim/stable/>
+MQT QMAP <https://mqt.readthedocs.io/projects/qmap/stable/>
+MQT QCEC <https://mqt.readthedocs.io/projects/qcec/stable/>
+MQT QECC <https://mqt.readthedocs.io/projects/qecc/stable/>
+MQT Bench <https://mqt.readthedocs.io/projects/bench/stable/>
 MQT Predictor <https://mqt.readthedocs.io/projects/predictor/stable/>
 MQT Qudits <https://mqt.readthedocs.io/projects/qudits/stable/>
 MQT SyReC Synthesizer <https://mqt.readthedocs.io/projects/syrec/stable/>
-MQT YAQS <https://mqt.readthedocs.io/projects/yaqs/latest/>
+MQT YAQS <https://mqt.readthedocs.io/projects/yaqs/stable/>
 MQT Debugger <https://mqt.readthedocs.io/projects/debugger/stable/>
 MQT NAViz <https://mqt.readthedocs.io/projects/naviz/stable/>
 MQT ProblemSolver <https://mqt.readthedocs.io/projects/problemsolver/stable/>
