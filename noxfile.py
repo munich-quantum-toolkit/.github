@@ -1,3 +1,4 @@
+#!/usr/bin/env -S uv run --script --quiet
 # Copyright (c) 2023 - 2026 Chair for Design Automation, TUM
 # Copyright (c) 2025 - 2026 Munich Quantum Software Company GmbH
 # All rights reserved.
@@ -6,31 +7,38 @@
 #
 # Licensed under the MIT License
 
+# /// script
+# dependencies = [
+#   "nox>=2026.10.20",
+#   "mqt-nox~=1.0.2",
+# ]
+# ///
+
 """Nox sessions."""
 
 from __future__ import annotations
 
 import argparse
-import shutil
 
+import mqt.nox
 import nox
 
-nox.needs_version = ">=2024.3.2"
-nox.options.default_venv_backend = "uv|virtualenv"
+nox.needs_version = ">=2026.10.20"
+nox.options.default_venv_backend = "uv"
 
 
 @nox.session(reuse_venv=True, default=True)
 def lint(session: nox.Session) -> None:
     """Run the linter."""
-    if shutil.which("prek") is None:
-        session.install("prek")
-
-    session.run("prek", "run", "--all-files", *session.posargs, external=True)
+    mqt.nox.lint(session)
 
 
 @nox.session(python="3.14", reuse_venv=True)
 def docs(session: nox.Session) -> None:
-    """Build the docs. Use "--non-interactive" to avoid serving. Pass "-b linkcheck" to check links."""
+    """Build the docs.
+
+    Use "--non-interactive" to avoid serving. Pass "-b linkcheck" to check links.
+    """
     parser = argparse.ArgumentParser()
     parser.add_argument("-b", dest="builder", default="html", help="Build target (default: html)")
     args, posargs = parser.parse_known_args(session.posargs)
@@ -57,3 +65,7 @@ def docs(session: nox.Session) -> None:
         session.run("sphinx-autobuild", *shared_args)
     else:
         session.run("sphinx-build", "--keep-going", *shared_args)
+
+
+if __name__ == "__main__":
+    nox.main()
