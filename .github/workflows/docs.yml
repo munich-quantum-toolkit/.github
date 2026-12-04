@@ -1,0 +1,26 @@
+name: Documentation
+on:
+  push:
+    branches:
+      - main
+    tags: ["v*"]
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  merge_group:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  docs:
+    uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-docs.yml@ffe0f2765a034310f50e3e17715e744daf9789b1 # v3.0.0
+    with:
+      apt-packages: imagemagick graphviz libgvplugin-neato-layout8 inkscape
+    permissions:
+      actions: read # Shared publisher downloads docs artifacts
+      contents: read
+      pull-requests: read # Shared publisher verifies preview commits
