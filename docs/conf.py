@@ -120,7 +120,7 @@ class CDAStyle(UnsrtStyle):
         super().__init__(*args, **kwargs)
         self.abbreviate_names = True
 
-    def format_url(self, _: Entry) -> HRef:  # ruff:ignore[no-self-use]
+    def format_url(self, _: Entry) -> HRef:  # ruff:ignore[unused-self]
         """Format URL field as a link to the PDF.
 
         Returns:
